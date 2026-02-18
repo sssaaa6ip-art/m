@@ -1,0 +1,1099 @@
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics for Cybersecurity | رياضيات للأمن السيبراني</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Brighter Cybersecurity Theme Palette */
+            --bg-body: #1a2332;       /* Lighter Slate */
+            --bg-card: #253248;       /* Lighter Card Background */
+            --bg-input: #3a4b63;      /* Lighter Input Background */
+            
+            --primary: #00b4d8;       /* Brighter Cyan */
+            --primary-glow: rgba(0, 180, 216, 0.5);
+            --secondary: #7b8fff;     /* Brighter Indigo */
+            --success: #2ecc71;       /* Brighter Emerald */
+            
+            --text-main: #ffffff;     /* Pure White Text */
+            --text-muted: #b8c5d6;    /* Brighter Muted Text */
+            --border: rgba(255, 255, 255, 0.15);
+            
+            --math-bg: rgba(30, 45, 65, 0.8);
+            --math-border: #00b4d8;
+            --example-bg: rgba(46, 204, 113, 0.15);
+            --example-border: #2ecc71;
+            
+            --font-en: 'Inter', sans-serif;
+            --font-ar: 'Cairo', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.4);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg-body);
+        }
+
+        body {
+            font-family: var(--font-en);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(123, 143, 255, 0.12) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 180, 216, 0.12) 0%, transparent 25%);
+        }
+
+        body.rtl {
+            font-family: var(--font-ar);
+            direction: rtl;
+            text-align: right;
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-input);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(26, 35, 50, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+        }
+
+        .header-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- Navigation Tabs --- */
+        .nav-wrapper {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .nav-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 50px;
+            background: linear-gradient(to right, transparent, var(--bg-card));
+            pointer-events: none;
+        }
+        body.rtl .nav-wrapper::after {
+            left: 0;
+            right: auto;
+            background: linear-gradient(to left, transparent, var(--bg-card));
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 20px 24px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+            border-radius: 3px 3px 0 0;
+            box-shadow: 0 -4px 15px var(--primary-glow);
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-btn.active::before {
+            width: 100%;
+        }
+
+        /* --- Main Content --- */
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 24px;
+            min-height: 60vh;
+        }
+
+        .content-section {
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Cards & Typography --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        h2::before {
+            content: '#';
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-weight: 300;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            opacity: 1;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: #e0e8f0;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin-bottom: 24px;
+            padding-right: 24px;
+            color: #e0e8f0;
+        }
+
+        body.rtl ul, body.rtl ol {
+            padding-right: 0;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            position: relative;
+        }
+        
+        ul li::marker {
+            color: var(--primary);
+        }
+
+        strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* --- Math Boxes --- */
+        .math-box {
+            background: var(--math-bg);
+            border: 1px solid var(--math-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            font-family: var(--font-mono);
+            direction: ltr;
+            text-align: left;
+            color: #f0f8ff;
+            overflow-x: auto;
+            font-size: 1rem;
+            box-shadow: inset 0 0 25px rgba(0, 180, 216, 0.1);
+            position: relative;
+        }
+        
+        .math-box::after {
+            content: 'MATH';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 0.7rem;
+            color: var(--primary);
+            opacity: 0.7;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        body.rtl .math-box {
+            text-align: left;
+        }
+
+        /* --- Example Boxes --- */
+        .example-box {
+            background: var(--example-bg);
+            border: 1px solid var(--example-border);
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            font-family: var(--font-en);
+            direction: ltr;
+            text-align: left;
+            color: #e8f8f0;
+            overflow-x: auto;
+            font-size: 1rem;
+            box-shadow: inset 0 0 25px rgba(46, 204, 113, 0.15);
+            position: relative;
+        }
+        
+        .example-box::after {
+            content: 'EXAMPLE';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 0.7rem;
+            color: var(--success);
+            opacity: 0.9;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        body.rtl .example-box {
+            text-align: left;
+            font-family: var(--font-ar);
+        }
+
+        .example-label {
+            color: var(--success);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Tables --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 32px 0;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            color: #e0e8f0;
+        }
+        
+        body.rtl th, body.rtl td {
+            text-align: right;
+        }
+
+        th {
+            background: rgba(0, 180, 216, 0.2);
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Info Box (Syllabus) --- */
+        .info-box {
+            background: linear-gradient(145deg, rgba(0, 180, 216, 0.15), rgba(123, 143, 255, 0.1));
+            border: 1px solid rgba(0, 180, 216, 0.4);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+        
+        .info-box strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #0f1520;
+            border-top: 1px solid var(--border);
+            padding: 60px 24px;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .dev-credit {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: linear-gradient(90deg, var(--primary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background-color: rgba(255,255,255,0.08);
+            border: 1px solid var(--border);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-container {
+                justify-content: flex-start;
+                padding: 0 16px;
+            }
+            
+            .card {
+                padding: 24px;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <h1 data-en="Mathematics for Cybersecurity" data-ar="رياضيات للأمن السيبراني">Mathematics for Cybersecurity</h1>
+                <p data-en="College of Engineering - Department of Cybersecurity Engineering" data-ar="كلية الهندسة - قسم هندسة الأمن السيبراني">College of Engineering - Department of Cybersecurity Engineering</p>
+            </div>
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <span data-en="Switch to Arabic" data-ar="Switch to English">Switch to Arabic</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14h6"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <div class="nav-wrapper">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showFile('file1')" data-en="File 1: Fundamentals" data-ar="الملف 1: الأساسيات">File 1: Fundamentals</button>
+            <button class="nav-btn" onclick="showFile('file2')" data-en="File 2: Functions & Limits" data-ar="الملف 2: الدوال والنهايات">File 2: Functions & Limits</button>
+            <button class="nav-btn" onclick="showFile('file3')" data-en="File 3: Differentiation" data-ar="الملف 3: الاشتقاق">File 3: Differentiation</button>
+            <button class="nav-btn" onclick="showFile('file4')" data-en="File 4: Integration" data-ar="الملف 4: التكامل">File 4: Integration</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- FILE 1: Fundamentals -->
+        <div id="file1" class="content-section active">
+            <div class="card">
+                <h2 data-en="Lecture 1: Introduction, Numbers & Intervals" data-ar="المحاضرة الأولى: مقدمة، الأعداد والفترات">Lecture 1: Introduction, Numbers & Intervals</h2>
+                
+                <div class="info-box">
+                    <strong data-en="Course Syllabus Overview:" data-ar="نظرة عامة على منهج المادة:">Course Syllabus Overview:</strong>
+                    <ol style="margin-bottom: 0; font-size: 0.95rem; color: #e0e8f0;">
+                        <li data-en="Introduction - Intervals" data-ar="مقدمة - الفترات">Introduction - Intervals</li>
+                        <li data-en="Types of function, domain and range" data-ar="أنواع الدوال، المجال والمدى">Types of function, domain and range</li>
+                        <li data-en="Introduction to Integration" data-ar="مقدمة في التكامل">Introduction to Integration</li>
+                        <li data-en="Integration by Substitution" data-ar="التكامل بالتعويض">Integration by Substitution</li>
+                        <li data-en="Definite Integrals & Area" data-ar="التكامل المحدد والمساحة">Definite Integrals & Area</li>
+                        <li data-en="Integration by Parts" data-ar="التكامل بالتجزئة">Integration by Parts</li>
+                        <li data-en="Exponential Functions" data-ar="الدوال الأسية">Exponential Functions</li>
+                        <li data-en="Logarithmic Functions" data-ar="الدوال اللوغاريتمية">Logarithmic Functions</li>
+                        <li data-en="Trigonometric Functions" data-ar="الدوال المثلثية">Trigonometric Functions</li>
+                        <li data-en="Applications of Integration" data-ar="تطبيقات التكامل">Applications of Integration</li>
+                    </ol>
+                    <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px;" data-en="Reference: Thomas' Calculus, Early Transcendentals" data-ar="المرجع: حساب توماس، النسخ المتعالية المبكرة">Reference: Thomas' Calculus, Early Transcendentals</p>
+                </div>
+
+                <h3 data-en="1. Types of Numbers" data-ar="1. أنواع الأعداد">1. Types of Numbers</h3>
+                <ul>
+                    <li data-en="<strong>Positive Integers:</strong> 1, 2, 3, 4, ...." data-ar="<strong>الأعداد الصحيحة الموجبة:</strong> 1, 2, 3, 4, ...."><strong>Positive Integers:</strong> 1, 2, 3, 4, ....</li>
+                    <li data-en="<strong>Zero:</strong> 0" data-ar="<strong>الصفر:</strong> 0"><strong>Zero:</strong> 0</li>
+                    <li data-en="<strong>Negative Integers:</strong> -1, -2, -3, -4, ......" data-ar="<strong>الأعداد الصحيحة السالبة:</strong> -1, -2, -3, -4, ......"><strong>Negative Integers:</strong> -1, -2, -3, -4, ......</li>
+                    <li data-en="<strong>Integers (Whole Numbers):</strong> Together these form the integers." data-ar="<strong>الأعداد الصحيحة:</strong> معاً تشكل الأعداد الصحيحة."><strong>Integers (Whole Numbers):</strong> Together these form the integers.</li>
+                    <li data-en="<strong>Rational Numbers:</strong> Fractions obtained by dividing one whole number by another (nonzero) whole number." data-ar="<strong>الأعداد النسبية:</strong> كسور ناتجة عن قسمة عدد صحيح على عدد صحيح آخر (غير صفر)."><strong>Rational Numbers:</strong> Fractions obtained by dividing one whole number by another (nonzero) whole number.</li>
+                    <li data-en="<strong>Real Numbers:</strong> Represents all numbers between -∞ to +∞. Represented geometrically on the Real Number Line." data-ar="<strong>الأعداد الحقيقية:</strong> تمثل جميع الأعداد بين -∞ و +∞. تمثل هندسياً على خط الأعداد."><strong>Real Numbers:</strong> Represents all numbers between -∞ to +∞. Represented geometrically on the Real Number Line.</li>
+                </ul>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 1: Classifying Numbers" data-ar="مثال محلول 1: تصنيف الأعداد">Solved Example 1: Classifying Numbers</span>
+                    <strong>Problem:</strong> Classify the following numbers: 5, -3, 0, 1/2, √2, 0.75<br><br>
+                    <strong>Solution:</strong><br>
+                    • 5 → Positive Integer, Integer, Rational, Real<br>
+                    • -3 → Negative Integer, Integer, Rational, Real<br>
+                    • 0 → Zero, Integer, Rational, Real<br>
+                    • 1/2 → Rational, Real (fraction)<br>
+                    • √2 → Irrational, Real (cannot be expressed as fraction)<br>
+                    • 0.75 → Rational, Real (can be written as 3/4)
+                </div>
+
+                <h3 data-en="2. Distance on Number Line" data-ar="2. المسافة على خط الأعداد">2. Distance on Number Line</h3>
+                <p data-en="The distance along the number line between two numbers x and y is |x - y|. In particular, the distance is never a negative number." data-ar="المسافة على خط الأعداد بين عددين x و y هي |x - y|. بشكل خاص، المسافة ليست عدداً سالباً أبداً.">The distance along the number line between two numbers x and y is |x - y|. In particular, the distance is never a negative number.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 2: Distance Calculation" data-ar="مثال محلول 2: حساب المسافة">Solved Example 2: Distance Calculation</span>
+                    <strong>Problem:</strong> Find the distance between the points x = -3 and y = 5 on the number line.<br><br>
+                    <strong>Solution:</strong><br>
+                    Distance = |x - y| = |-3 - 5| = |-8| = 8<br>
+                    Or: Distance = |y - x| = |5 - (-3)| = |5 + 3| = |8| = 8<br><br>
+                    <strong>Answer:</strong> The distance is 8 units.
+                </div>
+
+                <h3 data-en="3. Intervals" data-ar="3. الفترات">3. Intervals</h3>
+                <p data-en="Is a set of all real numbers between two points on the real numbers line (subset of real numbers)." data-ar="هي مجموعة من جميع الأعداد الحقيقية بين نقطتين على خط الأعداد (مجموعة جزئية من الأعداد الحقيقية).">Is a set of all real numbers between two points on the real numbers line (subset of real numbers).</p>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-en="Type" data-ar="النوع">Type</th>
+                                <th data-en="Notation" data-ar="الرمز">Notation</th>
+                                <th data-en="Set Description" data-ar="وصف المجموعة">Set Description</th>
+                                <th data-en="Classification" data-ar="التصنيف">Classification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-en="Finite" data-ar="محدودة">Finite</td>
+                                <td>(a, b)</td>
+                                <td>{x : a &lt; x &lt; b}</td>
+                                <td data-en="Open" data-ar="مفتوحة">Open</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Finite" data-ar="محدودة">Finite</td>
+                                <td>[a, b]</td>
+                                <td>{x : a &le; x &le; b}</td>
+                                <td data-en="Closed" data-ar="مغلقة">Closed</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Finite" data-ar="محدودة">Finite</td>
+                                <td>[a, b)</td>
+                                <td>{x : a &le; x &lt; b}</td>
+                                <td data-en="Half-open" data-ar="نصف مفتوحة">Half-open</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Infinite" data-ar="غير محدودة">Infinite</td>
+                                <td>(a, &infin;)</td>
+                                <td>{x : x &gt; a}</td>
+                                <td data-en="Open" data-ar="مفتوحة">Open</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Infinite" data-ar="غير محدودة">Infinite</td>
+                                <td>[a, &infin;)</td>
+                                <td>{x : x &ge; a}</td>
+                                <td data-en="Closed" data-ar="مغلقة">Closed</td>
+                            </tr>
+                            <tr>
+                                <td data-en="All Real Numbers" data-ar="جميع الأعداد الحقيقية">All Real Numbers</td>
+                                <td>(&minus;&infin;, &infin;)</td>
+                                <td>R</td>
+                                <td data-en="Both Open and Closed" data-ar="مفتوحة ومغلقة">Both Open and Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 3: Writing Intervals" data-ar="مثال محلول 3: كتابة الفترات">Solved Example 3: Writing Intervals</span>
+                    <strong>Problem:</strong> Write the following sets in interval notation:<br>
+                    (a) {x : 2 &lt; x &lt; 7}<br>
+                    (b) {x : x &ge; -3}<br>
+                    (c) {x : -1 &le; x &lt; 4}<br><br>
+                    <strong>Solution:</strong><br>
+                    (a) (2, 7) - Open interval<br>
+                    (b) [-3, &infin;) - Closed infinite interval<br>
+                    (c) [-1, 4) - Half-open interval
+                </div>
+
+                <h3 data-en="4. Union and Intersections" data-ar="4. الاتحاد والتقاطع">4. Union and Intersections</h3>
+                <ul>
+                    <li data-en="<strong>Union (A &cup; B):</strong> The set whose numbers belong to A or B (or both)." data-ar="<strong>الاتحاد (A &cup; B):</strong> المجموعة التي تنتمي عناصرها إلى A أو B (أو كليهما)."><strong>Union (A &cup; B):</strong> The set whose numbers belong to A or B (or both).</li>
+                    <li data-en="<strong>Intersection (A &cap; B):</strong> The set whose numbers belong to both A and B." data-ar="<strong>التقاطع (A &cap; B):</strong> المجموعة التي تنتمي عناصرها إلى A و B معاً."><strong>Intersection (A &cap; B):</strong> The set whose numbers belong to both A and B.</li>
+                </ul>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 4: Union and Intersection" data-ar="مثال محلول 4: الاتحاد والتقاطع">Solved Example 4: Union and Intersection</span>
+                    <strong>Problem:</strong> Let A = [1, 5] and B = [3, 8]. Find A &cup; B and A &cap; B.<br><br>
+                    <strong>Solution:</strong><br>
+                    A &cup; B = [1, 5] &cup; [3, 8] = [1, 8] (all numbers from 1 to 8)<br>
+                    A &cap; B = [1, 5] &cap; [3, 8] = [3, 5] (numbers common to both)<br><br>
+                    <strong>Answer:</strong> Union = [1, 8], Intersection = [3, 5]
+                </div>
+
+                <h3 data-en="5. Inequalities Rules" data-ar="5. قواعد المتباينات">5. Inequalities Rules</h3>
+                <p data-en="Let a, b, and c be real numbers:" data-ar="لتكن a, b, و c أعداداً حقيقية:">Let a, b, and c be real numbers:</p>
+                <ol>
+                    <li data-en="If a &lt; b and b &lt; c then a &lt; c" data-ar="إذا كان a &lt; b و b &lt; c فإن a &lt; c">If a &lt; b and b &lt; c then a &lt; c</li>
+                    <li data-en="a &lt; b &rarr; a + c &lt; b + c" data-ar="a &lt; b &rarr; a + c &lt; b + c">a &lt; b &rarr; a + c &lt; b + c</li>
+                    <li data-en="a &lt; b and c &gt; 0 &rarr; ac &lt; bc" data-ar="a &lt; b و c &gt; 0 &rarr; ac &lt; bc">a &lt; b and c &gt; 0 &rarr; ac &lt; bc</li>
+                    <li data-en="a &lt; b and c &lt; 0 &rarr; ac &gt; bc (Sign flips)" data-ar="a &lt; b و c &lt; 0 &rarr; ac &gt; bc (تنقلب الإشارة)">a &lt; b and c &lt; 0 &rarr; ac &gt; bc (Sign flips)</li>
+                </ol>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 5: Solving Inequalities" data-ar="مثال محلول 5: حل المتباينات">Solved Example 5: Solving Inequalities</span>
+                    <strong>Problem:</strong> Solve the inequality: 3x - 7 &lt; 2x + 5<br><br>
+                    <strong>Solution:</strong><br>
+                    3x - 7 &lt; 2x + 5<br>
+                    3x - 2x &lt; 5 + 7  (Add 7 and subtract 2x from both sides)<br>
+                    x &lt; 12<br><br>
+                    <strong>Answer:</strong> Solution set is (-&infin;, 12)
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 6: Quadratic Inequality" data-ar="مثال محلول 6: متباينة تربيعية">Solved Example 6: Quadratic Inequality</span>
+                    <strong>Problem:</strong> Solve: x² - 5x + 6 &le; 0<br><br>
+                    <strong>Solution:</strong><br>
+                    Factor: (x - 2)(x - 3) &le; 0<br>
+                    Critical points: x = 2, x = 3<br>
+                    Test intervals:<br>
+                    • x &lt; 2: (+)(+) = + (doesn't satisfy)<br>
+                    • 2 &le; x &le; 3: (+)(-) = - (satisfies)<br>
+                    • x &gt; 3: (+)(+) = + (doesn't satisfy)<br><br>
+                    <strong>Answer:</strong> Solution set is [2, 3]
+                </div>
+            </div>
+        </div>
+
+        <!-- FILE 2: Functions -->
+        <div id="file2" class="content-section">
+            <div class="card">
+                <h2 data-en="Lecture 2: Functions, Domain & Range" data-ar="المحاضرة 2: الدوال، المجال والمدى">Lecture 2: Functions, Domain & Range</h2>
+
+                <h3 data-en="1. Function Definition" data-ar="1. تعريف الدالة">1. Function Definition</h3>
+                <p data-en="A function is a rule that assigns to each element in a set (Domain) exactly one element in another set (Range)." data-ar="الدالة هي قاعدة تعين لكل عنصر في مجموعة (المجال) عنصراً واحداً بالضبط في مجموعة أخرى (المدى).">A function is a rule that assigns to each element in a set (Domain) exactly one element in another set (Range).</p>
+                <ul>
+                    <li data-en="<strong>Domain:</strong> The set of all possible input values (x)." data-ar="<strong>المجال:</strong> مجموعة جميع قيم المدخلات الممكنة (x)."><strong>Domain:</strong> The set of all possible input values (x).</li>
+                    <li data-en="<strong>Range:</strong> The set of all possible output values (y)." data-ar="<strong>المدى:</strong> مجموعة جميع قيم المخرجات الممكنة (y)."><strong>Range:</strong> The set of all possible output values (y).</li>
+                </ul>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 7: Finding Domain" data-ar="مثال محلول 7: إيجاد المجال">Solved Example 7: Finding Domain</span>
+                    <strong>Problem:</strong> Find the domain of f(x) = 1 / (x - 4)<br><br>
+                    <strong>Solution:</strong><br>
+                    The denominator cannot be zero:<br>
+                    x - 4 &ne; 0<br>
+                    x &ne; 4<br><br>
+                    <strong>Answer:</strong> Domain = (-&infin;, 4) &cup; (4, &infin;)
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 8: Finding Domain with Square Root" data-ar="مثال محلول 8: إيجاد المجال مع الجذر التربيعي">Solved Example 8: Finding Domain with Square Root</span>
+                    <strong>Problem:</strong> Find the domain of f(x) = &sqrt;(x + 3)<br><br>
+                    <strong>Solution:</strong><br>
+                    The value under the square root must be non-negative:<br>
+                    x + 3 &ge; 0<br>
+                    x &ge; -3<br><br>
+                    <strong>Answer:</strong> Domain = [-3, &infin;)
+                </div>
+
+                <h3 data-en="2. Types of Functions" data-ar="2. أنواع الدوال">2. Types of Functions</h3>
+                <ul>
+                    <li data-en="<strong>Linear Function:</strong> y = mx + b" data-ar="<strong>الدالة الخطية:</strong> y = mx + b"><strong>Linear Function:</strong> y = mx + b</li>
+                    <li data-en="<strong>Quadratic Function:</strong> y = ax² + bx + c" data-ar="<strong>الدالة التربيعية:</strong> y = ax² + bx + c"><strong>Quadratic Function:</strong> y = ax² + bx + c</li>
+                    <li data-en="<strong>Polynomial Function:</strong> Sum of powers of x." data-ar="<strong>دالة كثيرة الحدود:</strong> مجموع قوى x."><strong>Polynomial Function:</strong> Sum of powers of x.</li>
+                </ul>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 9: Evaluating Functions" data-ar="مثال محلول 9: تقييم الدوال">Solved Example 9: Evaluating Functions</span>
+                    <strong>Problem:</strong> If f(x) = 2x² - 3x + 1, find f(2) and f(-1)<br><br>
+                    <strong>Solution:</strong><br>
+                    f(2) = 2(2)² - 3(2) + 1 = 2(4) - 6 + 1 = 8 - 6 + 1 = 3<br>
+                    f(-1) = 2(-1)² - 3(-1) + 1 = 2(1) + 3 + 1 = 2 + 3 + 1 = 6<br><br>
+                    <strong>Answer:</strong> f(2) = 3, f(-1) = 6
+                </div>
+
+                <h3 data-en="3. Limits (Introduction)" data-ar="3. النهايات (مقدمة)">3. Limits (Introduction)</h3>
+                <p data-en="The limit describes the value that a function approaches as the input approaches some value." data-ar="النهاية تصف القيمة التي تقترب منها الدالة عندما يقترب المدخل من قيمة معينة.">The limit describes the value that a function approaches as the input approaches some value.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 10: Basic Limits" data-ar="مثال محلول 10: النهايات الأساسية">Solved Example 10: Basic Limits</span>
+                    <strong>Problem:</strong> Find lim (x&rightarrow;2) (3x + 1)<br><br>
+                    <strong>Solution:</strong><br>
+                    Substitute x = 2 directly:<br>
+                    lim (x&rightarrow;2) (3x + 1) = 3(2) + 1 = 6 + 1 = 7<br><br>
+                    <strong>Answer:</strong> The limit is 7
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 11: Limits with Factoring" data-ar="مثال محلول 11: النهايات مع التحليل">Solved Example 11: Limits with Factoring</span>
+                    <strong>Problem:</strong> Find lim (x&rightarrow;3) (x² - 9) / (x - 3)<br><br>
+                    <strong>Solution:</strong><br>
+                    Factor the numerator:<br>
+                    (x² - 9) / (x - 3) = (x - 3)(x + 3) / (x - 3) = x + 3<br>
+                    Now substitute x = 3:<br>
+                    lim (x&rightarrow;3) (x + 3) = 3 + 3 = 6<br><br>
+                    <strong>Answer:</strong> The limit is 6
+                </div>
+            </div>
+        </div>
+
+        <!-- FILE 3: Differentiation -->
+        <div id="file3" class="content-section">
+            <div class="card">
+                <h2 data-en="Lecture 3: Derivatives & Trigonometric Functions" data-ar="المحاضرة 3: الاشتقاق والدوال المثلثية">Lecture 3: Derivatives & Trigonometric Functions</h2>
+
+                <h3 data-en="1. The Derivative" data-ar="1. المشتقة">1. The Derivative</h3>
+                <p data-en="The derivative represents the rate of change of a function. Notation: f'(x) or dy/dx." data-ar="تمثل المشتقة معدل تغير الدالة. الرمز: f'(x) أو dy/dx.">The derivative represents the rate of change of a function. Notation: f'(x) or dy/dx.</p>
+
+                <h4 data-en="Basic Differentiation Rules:" data-ar="قواعد الاشتقاق الأساسية:">Basic Differentiation Rules:</h4>
+                <div class="math-box">
+                    1. Power Rule: d/dx (x<sup>n</sup>) = n &cdot; x<sup>n-1</sup><br><br>
+                    2. Sum Rule: d/dx (u + v) = u' + v'<br><br>
+                    3. Product Rule: d/dx (u &cdot; v) = u'v + uv'<br><br>
+                    4. Quotient Rule: d/dx (u / v) = (u'v - uv') / v<sup>2</sup><br><br>
+                    5. Chain Rule: d/dx f(g(x)) = f'(g(x)) &cdot; g'(x)
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 12: Power Rule" data-ar="مثال محلول 12: قاعدة القوة">Solved Example 12: Power Rule</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = x⁵<br><br>
+                    <strong>Solution:</strong><br>
+                    Using the Power Rule: d/dx (x<sup>n</sup>) = n &cdot; x<sup>n-1</sup><br>
+                    f'(x) = 5 &cdot; x<sup>5-1</sup> = 5x⁴<br><br>
+                    <strong>Answer:</strong> f'(x) = 5x⁴
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 13: Sum Rule" data-ar="مثال محلول 13: قاعدة الجمع">Solved Example 13: Sum Rule</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = 3x² + 2x - 5<br><br>
+                    <strong>Solution:</strong><br>
+                    Differentiate each term:<br>
+                    d/dx (3x²) = 6x<br>
+                    d/dx (2x) = 2<br>
+                    d/dx (-5) = 0<br><br>
+                    f'(x) = 6x + 2<br><br>
+                    <strong>Answer:</strong> f'(x) = 6x + 2
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 14: Product Rule" data-ar="مثال محلول 14: قاعدة الضرب">Solved Example 14: Product Rule</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = x² &cdot; sin(x)<br><br>
+                    <strong>Solution:</strong><br>
+                    Let u = x² and v = sin(x)<br>
+                    u' = 2x and v' = cos(x)<br>
+                    Using Product Rule: (uv)' = u'v + uv'<br>
+                    f'(x) = 2x &cdot; sin(x) + x² &cdot; cos(x)<br><br>
+                    <strong>Answer:</strong> f'(x) = 2x sin(x) + x² cos(x)
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 15: Chain Rule" data-ar="مثال محلول 15: قاعدة السلسلة">Solved Example 15: Chain Rule</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = (2x + 1)³<br><br>
+                    <strong>Solution:</strong><br>
+                    Let u = 2x + 1, then f = u³<br>
+                    df/du = 3u² and du/dx = 2<br>
+                    Using Chain Rule: df/dx = df/du &cdot; du/dx<br>
+                    f'(x) = 3(2x + 1)² &cdot; 2 = 6(2x + 1)²<br><br>
+                    <strong>Answer:</strong> f'(x) = 6(2x + 1)²
+                </div>
+
+                <h3 data-en="2. Trigonometric Functions" data-ar="2. الدوال المثلثية">2. Trigonometric Functions</h3>
+                <p data-en="Key identities and derivatives:" data-ar="الهويات والمشتقات الرئيسية:">Key identities and derivatives:</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 16: Trigonometric Derivatives" data-ar="مثال محلول 16: مشتقات مثلثية">Solved Example 16: Trigonometric Derivatives</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = sin(x) + cos(x)<br><br>
+                    <strong>Solution:</strong><br>
+                    d/dx (sin x) = cos x<br>
+                    d/dx (cos x) = -sin x<br>
+                    f'(x) = cos(x) - sin(x)<br><br>
+                    <strong>Answer:</strong> f'(x) = cos(x) - sin(x)
+                </div>
+
+                <h3 data-en="3. Exponential & Logarithmic Functions" data-ar="3. الدوال الأسية واللوغاريتمية">3. Exponential & Logarithmic Functions</h3>
+                <p data-en="Definition: The exponential function is defined by y = e<sup>x</sup>." data-ar="التعريف: الدالة الأسية معرفة بالصيغة y = e<sup>x</sup>.">Definition: The exponential function is defined by y = e<sup>x</sup>.</p>
+                <ul>
+                    <li data-en="Base e is approximately 2.718..." data-ar="الأساس e يساوي تقريباً 2.718...">Base e is approximately 2.718...</li>
+                    <li data-en="Natural Logarithm: ln(x) (base e)" data-ar="اللوغاريتم الطبيعي: ln(x) (الأساس e)">Natural Logarithm: ln(x) (base e)</li>
+                </ul>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 17: Exponential Derivative" data-ar="مثال محلول 17: مشتقة أسية">Solved Example 17: Exponential Derivative</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = e<sup>3x</sup><br><br>
+                    <strong>Solution:</strong><br>
+                    Using Chain Rule with exponential:<br>
+                    d/dx (e<sup>u</sup>) = e<sup>u</sup> &cdot; du/dx<br>
+                    Let u = 3x, then du/dx = 3<br>
+                    f'(x) = e<sup>3x</sup> &cdot; 3 = 3e<sup>3x</sup><br><br>
+                    <strong>Answer:</strong> f'(x) = 3e<sup>3x</sup>
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 18: Logarithmic Derivative" data-ar="مثال محلول 18: مشتقة لوغاريتمية">Solved Example 18: Logarithmic Derivative</span>
+                    <strong>Problem:</strong> Find the derivative of f(x) = ln(2x)<br><br>
+                    <strong>Solution:</strong><br>
+                    Using Chain Rule with logarithm:<br>
+                    d/dx (ln u) = (1/u) &cdot; du/dx<br>
+                    Let u = 2x, then du/dx = 2<br>
+                    f'(x) = (1/2x) &cdot; 2 = 1/x<br><br>
+                    <strong>Answer:</strong> f'(x) = 1/x
+                </div>
+            </div>
+        </div>
+
+        <!-- FILE 4: Integration -->
+        <div id="file4" class="content-section">
+            <div class="card">
+                <h2 data-en="Lecture 4: Integration" data-ar="المحاضرة 4: التكامل">Lecture 4: Integration</h2>
+
+                <h3 data-en="1. Introduction to Integration" data-ar="1. مقدمة في التكامل">1. Introduction to Integration</h3>
+                <p data-en="Integration is the reverse process of differentiation. Also called Antiderivative." data-ar="التكامل هو العملية العكسية للاشتقاق. يسمى أيضاً المشتقة العكسية.">Integration is the reverse process of differentiation. Also called Antiderivative.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 19: Basic Integration" data-ar="مثال محلول 19: تكامل أساسي">Solved Example 19: Basic Integration</span>
+                    <strong>Problem:</strong> Find &int; x³ dx<br><br>
+                    <strong>Solution:</strong><br>
+                    Using Power Rule for Integration:<br>
+                    &int; x<sup>n</sup> dx = x<sup>n+1</sup> / (n+1) + C<br>
+                    &int; x³ dx = x⁴ / 4 + C<br><br>
+                    <strong>Answer:</strong> x⁴/4 + C
+                </div>
+
+                <h3 data-en="2. Integration by Substitution" data-ar="2. التكامل بالتعويض">2. Integration by Substitution</h3>
+                <p data-en="Used when the function is composite." data-ar="تستخدم عندما تكون الدالة مركبة.">Used when the function is composite.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 20: Substitution Method" data-ar="مثال محلول 20: طريقة التعويض">Solved Example 20: Substitution Method</span>
+                    <strong>Problem:</strong> Find &int; 2x &cdot; e<sup>x²</sup> dx<br><br>
+                    <strong>Solution:</strong><br>
+                    Let u = x², then du = 2x dx<br>
+                    &int; 2x &cdot; e<sup>x²</sup> dx = &int; e<sup>u</sup> du<br>
+                    = e<sup>u</sup> + C<br>
+                    Substitute back: = e<sup>x²</sup> + C<br><br>
+                    <strong>Answer:</strong> e<sup>x²</sup> + C
+                </div>
+
+                <h3 data-en="3. Integration by Parts" data-ar="3. التكامل بالتجزئة">3. Integration by Parts</h3>
+                <p data-en="Used for the product of two different functions." data-ar="تستخدم لضرب دالتين مختلفتين.">Used for the product of two different functions.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 21: Integration by Parts" data-ar="مثال محلول 21: التكامل بالتجزئة">Solved Example 21: Integration by Parts</span>
+                    <strong>Problem:</strong> Find &int; x &cdot; e<sup>x</sup> dx<br><br>
+                    <strong>Solution:</strong><br>
+                    Using formula: &int; u dv = uv - &int; v du<br>
+                    Let u = x, dv = e<sup>x</sup> dx<br>
+                    Then du = dx, v = e<sup>x</sup><br>
+                    &int; x &cdot; e<sup>x</sup> dx = x &cdot; e<sup>x</sup> - &int; e<sup>x</sup> dx<br>
+                    = x &cdot; e<sup>x</sup> - e<sup>x</sup> + C<br>
+                    = e<sup>x</sup>(x - 1) + C<br><br>
+                    <strong>Answer:</strong> e<sup>x</sup>(x - 1) + C
+                </div>
+
+                <h3 data-en="4. Definite Integrals & Area" data-ar="4. التكامل المحدد والمساحة">4. Definite Integrals & Area</h3>
+                <p data-en="Definite integral calculates the area under the curve between points a and b." data-ar="التكامل المحدد يحسب المساحة تحت المنحنى بين النقطتين a و b.">Definite integral calculates the area under the curve between points a and b.</p>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 22: Definite Integral" data-ar="مثال محلول 22: تكامل محدد">Solved Example 22: Definite Integral</span>
+                    <strong>Problem:</strong> Find &int;<sub>0</sub><sup>2</sup> (3x² + 1) dx<br><br>
+                    <strong>Solution:</strong><br>
+                    First find antiderivative: F(x) = x³ + x<br>
+                    Apply limits: F(2) - F(0)<br>
+                    F(2) = 2³ + 2 = 8 + 2 = 10<br>
+                    F(0) = 0³ + 0 = 0<br>
+                    Result = 10 - 0 = 10<br><br>
+                    <strong>Answer:</strong> The definite integral equals 10
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 23: Area Under Curve" data-ar="مثال محلول 23: المساحة تحت المنحنى">Solved Example 23: Area Under Curve</span>
+                    <strong>Problem:</strong> Find the area under f(x) = x² from x = 0 to x = 3<br><br>
+                    <strong>Solution:</strong><br>
+                    Area = &int;<sub>0</sub><sup>3</sup> x² dx<br>
+                    Antiderivative: F(x) = x³/3<br>
+                    F(3) - F(0) = 3³/3 - 0³/3 = 27/3 - 0 = 9<br><br>
+                    <strong>Answer:</strong> The area is 9 square units
+                </div>
+
+                <h3 data-en="5. Basic Integration Table" data-ar="5. جدول التكاملات الأساسية">5. Basic Integration Table</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-en="Function f(x)" data-ar="الدالة f(x)">Function f(x)</th>
+                                <th data-en="Integral &int; f(x) dx" data-ar="التكامل &int; f(x) dx">Integral &int; f(x) dx</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>x<sup>n</sup> (n &ne; -1)</td>
+                                <td>(x<sup>n+1</sup>) / (n+1) + C</td>
+                            </tr>
+                            <tr>
+                                <td>1/x</td>
+                                <td>ln|x| + C</td>
+                            </tr>
+                            <tr>
+                                <td>e<sup>x</sup></td>
+                                <td>e<sup>x</sup> + C</td>
+                            </tr>
+                            <tr>
+                                <td>cos(x)</td>
+                                <td>sin(x) + C</td>
+                            </tr>
+                            <tr>
+                                <td>sin(x)</td>
+                                <td>-cos(x) + C</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="example-box">
+                    <span class="example-label" data-en="Solved Example 24: Using Integration Table" data-ar="مثال محلول 24: استخدام جدول التكامل">Solved Example 24: Using Integration Table</span>
+                    <strong>Problem:</strong> Find &int; (2cos(x) + 3e<sup>x</sup>) dx<br><br>
+                    <strong>Solution:</strong><br>
+                    Using linearity and the table:<br>
+                    &int; 2cos(x) dx = 2sin(x) + C₁<br>
+                    &int; 3e<sup>x</sup> dx = 3e<sup>x</sup> + C₂<br>
+                    Combined: 2sin(x) + 3e<sup>x</sup> + C<br><br>
+                    <strong>Answer:</strong> 2sin(x) + 3e<sup>x</sup> + C
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="copyright" data-en="All Rights Reserved 2026©" data-ar="جميع الحقوق محفوظة 2026©">All Rights Reserved 2026©</p>
+            <div class="dev-credit">
+                <span data-en="Coded by" data-ar="تمت البرمجة بواسطة">Coded by</span> 
+                <span>Ali Adnan Kazem</span> | 
+                <span>علي عدنان كاظم</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle Logic
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            const body = document.body;
+            const btn = document.querySelector('.lang-btn span');
+            const elements = document.querySelectorAll('[data-en][data-ar]');
+
+            if (currentLang === 'en') {
+                // Switch to Arabic
+                currentLang = 'ar';
+                body.classList.add('rtl');
+                body.setAttribute('dir', 'rtl');
+                body.setAttribute('lang', 'ar');
+                btn.textContent = 'Switch to English';
+                
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-ar');
+                });
+            } else {
+                // Switch to English
+                currentLang = 'en';
+                body.classList.remove('rtl');
+                body.setAttribute('dir', 'ltr');
+                body.setAttribute('lang', 'en');
+                btn.textContent = 'Switch to Arabic';
+                
+                elements.forEach(el => {
+                    el.textContent = el.getAttribute('data-en');
+                });
+            }
+        }
+
+        // Tab Switching Logic
+        function showFile(fileId) {
+            // Hide all sections
+            const sections = document.getElementsByClassName('content-section');
+            for (let i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            
+            // Remove active class from buttons
+            const buttons = document.getElementsByClassName('nav-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // Show selected section
+            document.getElementById(fileId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
+```
